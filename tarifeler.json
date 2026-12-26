@@ -1,0 +1,264 @@
+{
+  "surum": "2026-12b",
+  "gecerli_yil": 2026,
+  "guncelleme_tarihi": "2026-12-24",
+  "sonraki_degisiklik": "2027-01-01",
+  "sonraki_aciklama": "Harçlar 1 Ocak 2027'de yeniden değerleme oranında artacak. Kesin tutarlar Resmî Gazete'de yayımlanınca güncellenecek.",
+  "tahmini_artis_yuzde": 27.83,
+  "kur_yedek": {
+    "USD": 0,
+    "EUR": 0
+  },
+  "baglama": {
+    "baslik": "Bağlama kütüğü ruhsatname harcı (yıllık)",
+    "muaf_boy_max": 4.99,
+    "dilimler": [
+      {
+        "min": 5,
+        "max": 6.99,
+        "tl": 5992.1
+      },
+      {
+        "min": 7,
+        "max": 8.99,
+        "tl": 8560.2
+      },
+      {
+        "min": 9,
+        "max": 11.99,
+        "tl": 12840.2
+      },
+      {
+        "min": 12,
+        "max": 14.99,
+        "tl": 25680.7
+      },
+      {
+        "min": 15,
+        "max": 19.99,
+        "tl": 42801.1
+      },
+      {
+        "min": 20,
+        "max": 29.99,
+        "tl": 85602.3
+      },
+      {
+        "min": 30,
+        "max": 9999,
+        "tl": 171204.7
+      }
+    ],
+    "kaynak": "492 sayılı Harçlar Kanunu (8) sayılı tarife XIII"
+  },
+  "sib": {
+    "baslik": "Seyir izin belgesi (transitlog)",
+    "dilimler": [
+      {
+        "min": 5,
+        "max": 9.99,
+        "yabanci_tl": 1540.7,
+        "turk_tl": 513.59
+      },
+      {
+        "min": 10,
+        "max": 14.99,
+        "yabanci_tl": 3081.6,
+        "turk_tl": 1027.3
+      },
+      {
+        "min": 15,
+        "max": 19.99,
+        "yabanci_tl": 5136.1,
+        "turk_tl": 1712.05
+      },
+      {
+        "min": 20,
+        "max": 24.99,
+        "yabanci_tl": 15408.4,
+        "turk_tl": 5136.15
+      },
+      {
+        "min": 25,
+        "max": 29.99,
+        "yabanci_tl": 25680.7,
+        "turk_tl": 8560.24
+      },
+      {
+        "min": 30,
+        "max": 39.99,
+        "yabanci_tl": 51361.4,
+        "turk_tl": 17120.48
+      },
+      {
+        "min": 40,
+        "max": 9999,
+        "yabanci_tl": 102772.8,
+        "turk_tl": 34257.6
+      }
+    ],
+    "belge_yabanci_eur": 70,
+    "belge_turk_tl": 900,
+    "cok_sahipli_eur_metre": 80,
+    "kaynak": "Harçlar Kanunu (8) sayılı tarife; 09.01.2026 tarihli Bakanlık Oluru (belge ücreti)"
+  },
+  "fener": {
+    "baslik": "Kıyı Emniyeti fener ve tahlisiye ücreti",
+    "yabanci_yat_muaf_nt_alti": 30,
+    "yabanci_yat": [
+      {
+        "min": 30,
+        "max": 50,
+        "usd": 63
+      },
+      {
+        "min": 50.01,
+        "max": 100,
+        "usd": 75
+      }
+    ],
+    "yabanci_yat_ton_basi_usd": 1.25,
+    "turk_muaf_nt_alti": 100,
+    "turk_balikci_muaf_nt_alti": 300,
+    "turk_yillik_ton_basi_usd": 0.72,
+    "turk_yillik_nt_ust": 300,
+    "kaynak": "KEGM Fener ve Tahlisiye Ücretleri Tarifesi (tablolar her yıl 1 Temmuz'da yenilenebilir)"
+  },
+  "saglik": {
+    "baslik": "Gemi sağlık resmi (net ton başına)",
+    "muaf_nt_alti": 50,
+    "yat_turist_tl": 7.59,
+    "tam_ticari_tl": 21.67,
+    "kabotaj_50_250_tl": 17.23,
+    "kabotaj_250_ustu_tl": 38.9,
+    "kaynak": "Türkiye Hudut ve Sahiller Sağlık Genel Müdürlüğü 2026 tarifesi"
+  },
+  "liman_cikis": {
+    "baslik": "Liman çıkış belgesi harcı",
+    "muaf_gt_max": 10,
+    "dilimler": [
+      {
+        "min": 11,
+        "max": 500,
+        "tl": 1283.9
+      },
+      {
+        "min": 501,
+        "max": 2000,
+        "tl": 3424.0
+      },
+      {
+        "min": 2001,
+        "max": 4000,
+        "tl": 8848.1
+      },
+      {
+        "min": 4001,
+        "max": 8000,
+        "tl": 10272.2
+      },
+      {
+        "min": 8001,
+        "max": 10000,
+        "tl": 17120.4
+      },
+      {
+        "min": 10001,
+        "max": 30000,
+        "tl": 34240.9
+      },
+      {
+        "min": 30001,
+        "max": 50000,
+        "tl": 51361.4
+      },
+      {
+        "min": 50001,
+        "max": 99999999,
+        "tl": 85602.3
+      }
+    ],
+    "kaynak": "Harçlar Kanunu (7) sayılı tarife II-3"
+  },
+  "yabanci_ticari_39": {
+    "baslik": "39 m üzeri yabancı bayraklı ticari yat katkı payı (her 30 gün)",
+    "dilimler": [
+      {
+        "min": 39,
+        "max": 59.99,
+        "tl": 2250000
+      },
+      {
+        "min": 60,
+        "max": 79.99,
+        "tl": 3250000
+      },
+      {
+        "min": 80,
+        "max": 9999,
+        "tl": 6500000
+      }
+    ],
+    "kaynak": "Kültür ve Turizm Bakanlığı, 08.01.2026 tarihli Bakanlık Oluru"
+  },
+  "gemi_sicili": {
+    "baslik": "Gemi sicili harçları",
+    "kaynak": "492 sayılı Harçlar Kanunu (7) sayılı tarife, 1.1.2026",
+    "tasdikname": {
+      "ton_basi": 5.689,
+      "min": 4664.6,
+      "max": 314617.0
+    },
+    "denize_elverislilik": {
+      "maktu": 1526.2,
+      "dilimler": [
+        {
+          "ton": 150,
+          "tl": 17.58
+        },
+        {
+          "ton": 350,
+          "tl": 9.49
+        },
+        {
+          "ton": 0,
+          "tl": 4.738
+        }
+      ],
+      "max": 47156.8
+    },
+    "olcme": {
+      "maktu": 3105.9,
+      "dilimler": [
+        {
+          "ton": 150,
+          "tl": 23.342
+        },
+        {
+          "ton": 350,
+          "tl": 23.342
+        },
+        {
+          "ton": 2500,
+          "tl": 17.58
+        },
+        {
+          "ton": 0,
+          "tl": 9.49
+        }
+      ],
+      "max": 125817.8
+    },
+    "sorvey": {
+      "maktu": 855.9,
+      "ton_basi": 1.712,
+      "max": 13696.3
+    }
+  },
+  "yabanci_ticari_yolcu": {
+    "baslik": "Yolculu ticari yat ücreti",
+    "eur_metre": 40,
+    "max_boy": 39,
+    "kaynak": "Yabancı bayraklı ticari yat, 39 m'ye kadar, yolculu"
+  }
+}

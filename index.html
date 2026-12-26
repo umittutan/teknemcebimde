@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teknem Cebimde – Tekne harç hesaplama</title>
+<meta name="claude:search" content="Türkiye'de tekne ve yatlar için harç ve ücret hesaplama sitesi. Bayrak, kullanım, boy ve net ton girilerek bağlama kütüğü ruhsatname harcı, transitlog, fener ve sağlık ücretleri kalem kalem hesaplanır. Lacivert ve turkuaz deniz temalı bir tanıtım sayfası; güncel tarife tabloları ve mobil uygulama indirme bağlantıları içerir.">
+<meta name="description" content="Bağlama kütüğü ruhsatname harcı, transitlog (seyir izin belgesi), fener ve tahlisiye, gemi sağlık resmi ve liman çıkış harcını resmi tarifelere göre ücretsiz hesaplayın.">
+<link rel="icon" href="logo.png">
+<link rel="canonical" href="https://umittutan.github.io/teknemcebimde/">
+<meta property="og:title" content="Teknem Cebimde – Tekne harç hesaplama">
+<meta property="og:description" content="Bağlama kütüğü, transitlog, fener ve sağlık harçlarını resmi tarifelere göre ücretsiz hesaplayın.">
+<meta property="og:image" content="https://umittutan.github.io/teknemcebimde/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08182a);--soft:light-dark(#eef6f7,#0f2338);--ink:light-dark(#0c2236,#e8f1f5);--mute:light-dark(#4c6274,#9fb4c3);--navy:#0c3456;--deep:#082640;--teal:#1e9fa0;--aqua:#6ee7d6;--sun:#f2994a;--line:light-dark(#d9e5ea,#1d3550);--card:light-dark(#ffffff,#10263d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:14px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;font:700 19px "Inter Tight",sans-serif;text-decoration:none;margin-right:auto}
+nav .brand img{width:36px;height:36px;border-radius:9px}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;opacity:.85;font-weight:500}
+nav .links a:hover{opacity:1}
+nav .btn{background:var(--sun);color:#1b1206;min-height:42px;padding:0 16px}
+@media(max-width:720px){nav .links{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="logo.png" alt="">Teknem Cebimde</a>
+    <div class="links"><a href="#hesapla">Hesapla</a><a href="#tarifeler">Tarifeler</a><a href="#uygulama">Uygulama</a></div>
+    <a class="btn" href="#indir">İndir</a>
+  </div>
+</nav>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--navy),#0f4d6e 70%,#13707f);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(70px,9vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,5.2vw,54px);margin-top:.3em}
+.hero p.lead{font-size:18px;color:#d6eef2;max-width:30em}
+.hero .stores{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}
+.hero .stores .btn{background:#fff;color:var(--navy)}
+.hero .stores .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff88}
+.hero .trust{font-size:14px;color:#b9dbe3}
+.hero .trust b{color:var(--aqua);font-weight:600}
+.sea{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(80px,10vw,140px);display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" id="hesapla">
+  <div class="wrap">
+    <div>
+      <h1>Tekne harçlarını saniyeler içinde hesapla</h1>
+      <p class="lead">Bağlama kütüğü ruhsatnamesi, transitlog, fener ve tahlisiye, gemi sağlık resmi ve liman çıkış harcı. Resmi tarifelere göre, kalem kalem ve kaynağıyla.</p>
+      <div class="stores">
+        <a class="btn" href="https://apps.apple.com/app/id6852325219"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>App Store'dan indir</a>
+        <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.minikapps.teknem_cebimde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Google Play'den indir</a>
+      </div>
+      <p class="trust">Harç hesaplama <b>ücretsiz</b> · Reklam yok · Hesap açmak gerekmez</p>
+    </div>
+    <div id="calc"></div>
+  </div>
+  <svg class="sea" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C240 30 420 110 720 70 S1200 30 1440 64 V140 H0Z" fill="#1e9fa0" opacity=".35"/>
+    <path d="M0 96 C260 64 480 128 760 96 S1220 66 1440 92 V140 H0Z" fill="#6ee7d6" opacity=".25"/>
+    <path d="M0 118 C300 96 520 140 820 116 S1250 98 1440 114 V140 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+.calc{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,2.5vw,28px);box-shadow:0 24px 60px #0007}
+.calc h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute);margin:16px 0 8px}
+.calc h3:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.nums label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+.nums input{font:500 16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.nums input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px #1e9fa033}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+.res{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}
+.tot .big{font:800 clamp(30px,4vw,40px) "Inter Tight",sans-serif;color:var(--navy)}
+:root[data-theme=dark] .tot .big{color:var(--aqua)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tot .big{color:var(--aqua)}}
+.tot .fx{font-weight:600;color:var(--teal)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.items .t{font-weight:600}
+.items .v{font-weight:700;text-align:end;white-space:nowrap}
+.items .v.muaf{color:var(--teal)}
+.items .d{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.items .e{grid-column:1/-1;font-size:13px;color:#b8641f}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+
+<style>
+.y27{background:var(--soft)}
+.y27 .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.y27 .pct{font:800 clamp(44px,7vw,72px) "Inter Tight",sans-serif;color:var(--sun);line-height:1}
+.y27 .pct small{display:block;font:600 14px Inter,sans-serif;color:var(--mute);margin-top:6px}
+.y27 p{margin:0;max-width:60ch}
+@media(max-width:600px){.y27 .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="y27 band" aria-labelledby="y27h">
+  <div class="wrap">
+    <div class="pct" id="pct">–<small>tahmini 2027 artışı</small></div>
+    <div>
+      <h2 id="y27h" style="font-size:clamp(24px,3vw,32px)">2027 harçları Ocak'ta değişiyor</h2>
+      <p id="y27t">Harçlar her yıl 1 Ocak'ta yeniden değerleme oranında artar. Kesin tutarlar Resmî Gazete'de yayımlandığı gün bu sayfa ve uygulama birlikte güncellenir.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#tarifeler .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
+@media(max-width:860px){#tarifeler .grid{grid-template-columns:minmax(0,1fr)}}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
+.bars .k{font-weight:600;font-size:15px}
+.bars .bar{background:linear-gradient(90deg,var(--teal),#2bb8b2);height:34px;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;min-width:max-content}
+.bars li:last-child .bar{background:linear-gradient(90deg,var(--navy),#155a80)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:end;white-space:nowrap}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:36px}
+.facts div{background:var(--soft);border-radius:16px;padding:16px 18px}
+.facts b{display:block;font:800 26px "Inter Tight",sans-serif;color:var(--navy);margin-bottom:2px}
+:root[data-theme=dark] .facts b{color:var(--aqua)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .facts b{color:var(--aqua)}}
+</style>
+<section class="band" id="tarifeler">
+  <div class="wrap">
+    <h2>Güncel tarifeler</h2>
+    <p style="color:var(--mute);margin:0" id="tarifeGun">Tarife bilgileri yükleniyor…</p>
+    <div class="grid">
+      <div>
+        <h3>Bağlama kütüğü ruhsatname harcı (yıllık, özel tekne)</h3>
+        <ul class="bars" id="bars"></ul>
+        <p class="src" id="srcB"></p>
+      </div>
+      <div>
+        <h3>Seyir izin belgesi (transitlog) harcı</h3>
+        <div class="scroll"><table id="sibT"><thead><tr><th>Boy</th><th class="n">Türk bayraklı</th><th class="n">Yabancı bayraklı</th></tr></thead><tbody></tbody></table></div>
+        <p class="src" id="srcS"></p>
+      </div>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<style>
+#uygulama{background:var(--navy);color:#fff}
+#uygulama .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+#uygulama p{color:#cfe6ec}
+.feat{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.feat li{padding-left:34px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='%230c3456' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.feat b{color:#fff}
+.phones{display:flex;gap:14px;justify-content:center;align-items:flex-end}
+.phones figure{margin:0;flex:1 1 0;max-width:230px;text-align:center}
+.phones img{width:100%;border-radius:26px;border:6px solid #16202b;box-shadow:0 20px 40px #0008;display:block}
+.phones figure:nth-child(2){transform:translateY(-24px)}
+.phones figcaption{font-size:13px;color:#cfe6ec;margin-top:10px}
+.pro{display:inline-block;background:var(--sun);color:#1b1206;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+@media(max-width:860px){#uygulama .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="uygulama">
+  <div class="wrap">
+    <div>
+      <h2>Harçtan fazlası, cebinde</h2>
+      <p>Uygulama hesaplamanın yanında teknenin bütün tarihlerini ve belgelerini takip eder. Bildirimler 15, 7 ve 3 gün kala gelir.</p>
+      <ul class="feat">
+        <li><b>Harç ve ücret hesaplama</b> – Türk ve yabancı bayraklı; özel, gezi, ticari ve balıkçı</li>
+        <li><b>Vize ve sörvey hatırlatmaları</b><span class="pro">Pro</span> – ruhsatname vizesi, deniz, kara ve şaft sörveyi, sigorta</li>
+        <li><b>Belgeler ve Gemiadamı Cüzdanım</b><span class="pro">Pro</span> – ruhsatname, poliçe, STCW ve sağlık raporu telefonda</li>
+        <li><b>Acente modu</b><span class="pro">Pro</span> – müşteri tekneleri tek listede, WhatsApp'tan hazır hatırlatma</li>
+        <li><b>Türkçe, İngilizce, Rusça ve Arapça</b></li>
+      </ul>
+      <p style="margin-top:18px">Pro tek seferlik satın almadır: abonelik yok, reklam yok. Veriler yalnızca telefonda saklanır.</p>
+    </div>
+    <div class="phones">
+      <figure><img src="sonuc.jpg" alt="Hesaplama sonucu ekranı" loading="lazy"><figcaption>Kalem kalem sonuç</figcaption></figure>
+      <figure><img src="teknelerim.jpg" alt="Teknelerim ve yaklaşan tarihler ekranı" loading="lazy"><figcaption>Yaklaşan tarihler</figcaption></figure>
+      <figure><img src="cuzdanim.jpg" alt="Gemiadamı Cüzdanım ekranı" loading="lazy"><figcaption>Gemiadamı belgeleri</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+#indir{text-align:center;background:linear-gradient(180deg,#13707f,var(--teal));color:#fff}
+#indir p{color:#e3f6f6;max-width:40em;margin:0 auto 22px}
+#indir .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+#indir .btn{background:#fff;color:var(--navy)}
+#indir img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px #0005;margin-bottom:14px}
+</style>
+<section class="band" id="indir">
+  <img src="logo.png" alt="Teknem Cebimde uygulama ikonu">
+  <h2>Teknem Cebimde'yi indir</h2>
+  <p>Vize ve sörvey tarihlerini kaçırma. Harç hesaplama her zaman ücretsiz.</p>
+  <div class="row">
+    <a class="btn" href="https://apps.apple.com/app/id6852325219">iPhone için App Store</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.minikapps.teknem_cebimde">Android için Google Play</a>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#b9cad6;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+footer p{margin:0 0 10px}
+footer a{color:#fff}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p><b style="color:#fff">Önemli:</b> Teknem Cebimde resmi bir kurum uygulaması değildir. Ulaştırma ve Altyapı Bakanlığı, Liman Başkanlıkları, Kıyı Emniyeti Genel Müdürlüğü veya başka bir kamu kurumuyla bağlantısı yoktur.</p>
+      <p>Tutarlar 492 sayılı Harçlar Kanunu tarifeleri, Kıyı Emniyeti Genel Müdürlüğü ücret tarifeleri ve Hudut ve Sahiller Sağlık Genel Müdürlüğü tarifelerinden derlenmiştir. Bilgi amaçlıdır; ödeme yapmadan önce ilgili kurumla teyit ediniz.</p>
+    </div>
+    <div>
+      <p><a href="https://sites.google.com/view/minikapps/teknem-cebimde-gizlilik">Gizlilik politikası</a></p>
+      <p>İletişim: umutttn48@gmail.com</p>
+      <p>© 2026 Minik Apps · Bodrum</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const GIST='https://gist.githubusercontent.com/umittutan/b146a1112033ed09e9541808b253f1a0/raw/tarifeler.json';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const mf=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2});
+const para=(v,b='TL')=>b==='USD'?'$'+nf.format(v):b==='EUR'?'€'+nf.format(v):nf.format(v)+' ₺';
+const num=v=>typeof v==='number'?v:parseFloat(v)||0;
+const dilim=(l,v)=>(l||[]).find(d=>v>=num(d.min)-1e-9&&v<=num(d.max)+1e-9);
+const kademeli=(gt,ds)=>{let k=gt,t=0;for(const d of ds){if(k<=0)break;const ton=num(d.ton),p=ton<=0?k:Math.min(k,ton);t+=p*num(d.tl);k-=p}return t};
+
+let T=null;
+const S={bayrak:'turk',kullanim:'ozel',kayit:'baglama'};
+
+function hesapla(){
+  const k={...S,boy:num($('#boy')?.value),nt:num($('#nt')?.value),gt:num($('#gt')?.value),yil:parseInt($('#yil')?.value)||1,cok:$('#cok')?.checked,yolcu:$('#yolcu')?.checked};
+  const out=[],turk=k.bayrak==='turk',bag=turk&&k.kayit==='baglama';
+  if(bag){const b=T.baglama,t='Bağlama kütüğü ruhsatname harcı';
+    if(k.kullanim!=='ozel')out.push({t,d:'Münhasıran deniz taşımacılığı ve balıkçılıkta kullanılan tekneler bu harçtan muaftır.',muaf:1,src:b.kaynak});
+    else if(k.boy<=num(b.muaf_boy_max))out.push({t,d:`Boyu ${mf.format(num(b.muaf_boy_max))} metreye kadar olan tekneler harçtan muaftır.`,muaf:1,src:b.kaynak});
+    else{const d=dilim(b.dilimler,k.boy);if(d){const y=num(d.tl);out.push({t,d:`${num(d.max)>999?mf.format(num(d.min))+' m ve üzeri':mf.format(num(d.min))+'–'+mf.format(num(d.max))+' m'} dilimi: yıllık ${para(y)}${k.yil>1?' × '+k.yil+' yıl':''}`,v:y*k.yil,harc:1,src:b.kaynak})}}}
+  if(!(turk&&(k.kullanim==='balikci'||k.kayit==='baglama'))){const s=T.sib,d=dilim(s.dilimler,k.boy),t='Seyir izin belgesi harcı';
+    if(k.boy<5||!d)out.push({t,d:'5 metrenin altındaki teknelerden seyir izin belgesi harcı alınmaz.',muaf:1,src:s.kaynak});
+    else{out.push({t,d:turk?"Türk siciline kayıtlı yatlar tarifenin 1/3'ünü öder.":'Yabancı bayraklı yatlar için transitlog harcı.',v:num(turk?d.turk_tl:d.yabanci_tl),harc:1,src:s.kaynak});
+      if(turk)out.push({t:'Seyir izin belgesi belge ücreti',d:'Belge bedeli, harca ek olarak alınır.',v:num(s.belge_turk_tl),src:s.kaynak});
+      else{out.push({t:'Transitlog belge ücreti',d:'Belge bedeli, harca ek olarak alınır.',v:num(s.belge_yabanci_eur),b:'EUR',src:s.kaynak});
+        if(k.cok)out.push({t:'Çok sahipli / kulüp yatı ek ücreti',d:`Metre başına ${para(num(s.cok_sahipli_eur_metre),'EUR')}.`,v:num(s.cok_sahipli_eur_metre)*k.boy,b:'EUR',src:s.kaynak})}}}
+  const f=T.fener,ft='Fener ve tahlisiye ücreti';
+  if(!bag){if(!turk){const a=num(f.yabanci_yat_muaf_nt_alti);
+      if(k.nt<a)out.push({t:ft,d:`${mf.format(a)} net tonun altındaki yabancı bayraklı yatlar muaftır.`,muaf:1,src:f.kaynak});
+      else{const d=dilim(f.yabanci_yat,k.nt),u=d?num(d.usd):num(f.yabanci_yat_ton_basi_usd)*k.nt;out.push({t:ft,d:d?`${mf.format(Math.floor(num(d.min)))}–${mf.format(num(d.max))} NT: sabit ücret, her transitlog`:`100 NT üzeri: ton başına ${para(num(f.yabanci_yat_ton_basi_usd),'USD')} × ${mf.format(k.nt)} NT`,v:u,b:'USD',src:f.kaynak})}}
+    else{const a=k.kullanim==='balikci'?num(f.turk_balikci_muaf_nt_alti):num(f.turk_muaf_nt_alti);
+      if(k.nt<a)out.push({t:ft,d:`${mf.format(a)} net tonun altındaki Türk bayraklı ${k.kullanim==='balikci'?'balıkçı gemileri':'gemiler'} muaftır.`,muaf:1,src:f.kaynak});
+      else if(k.nt<num(f.turk_yillik_nt_ust))out.push({t:ft+' (yıllık)',d:`Ton başına ${para(num(f.turk_yillik_ton_basi_usd),'USD')} × ${mf.format(k.nt)} NT. Kesin tutarı Kıyı Emniyeti'nden teyit edin.`,v:num(f.turk_yillik_ton_basi_usd)*k.nt,b:'USD',src:f.kaynak});
+      else out.push({t:ft,d:'300 NT ve üzeri gemiler sefer başına ücretlendirilir. Kıyı Emniyeti ücret hesaplayıcısını kullanın.',src:f.kaynak})}}
+  const sg=T.saglik,st='Gemi sağlık resmi';
+  if(!bag){if(k.nt<=num(sg.muaf_nt_alti))out.push({t:st,d:`${mf.format(num(sg.muaf_nt_alti))} net ton ve altındaki teknelerden alınmaz.`,muaf:1,src:sg.kaynak});
+    else{let bt,tur;if(!turk||k.kullanim==='ozel'){bt=num(sg.yat_turist_tl);tur='Yat ve turist gemisi tarifesi'}else if(k.nt<=250){bt=num(sg.kabotaj_50_250_tl);tur='Kabotaj, 50–250 NT'}else{bt=num(sg.kabotaj_250_ustu_tl);tur='Kabotaj, 250 NT üzeri'}
+      out.push({t:st,d:`${tur}: ${para(bt)} × ${mf.format(k.nt)} NT, ${turk?'yıllık':'giriş başına'}`,v:bt*k.nt,src:sg.kaynak})}}
+  if(turk&&k.kullanim!=='ozel'){const l=T.liman_cikis,t='Liman çıkış belgesi harcı';
+    if(k.gt<=num(l.muaf_gt_max))out.push({t,d:`${mf.format(num(l.muaf_gt_max))} rüsum tonilatoya kadar olan gemiler muaftır.`,muaf:1,src:l.kaynak});
+    else{const d=dilim(l.dilimler,k.gt);if(d)out.push({t,d:`${mf.format(num(d.min))}–${num(d.max)>9e7?'üzeri':mf.format(num(d.max))} rüsum tonilato, her çıkış belgesi`,v:num(d.tl),harc:1,src:l.kaynak})}}
+  if(!turk&&k.kullanim==='ticari'&&k.boy<=39&&k.yolcu){const y=T.yabanci_ticari_yolcu;out.push({t:y.baslik,d:`39 m'ye kadar yolcu taşıyan yabancı bayraklı ticari yatlar: ${mf.format(k.boy)} m × ${para(num(y.eur_metre),'EUR')}`,v:num(y.eur_metre)*k.boy,b:'EUR',src:y.kaynak})}
+  if(!turk&&k.kullanim==='ticari'&&k.boy>39){const y=T.yabanci_ticari_39,d=dilim(y.dilimler,k.boy);if(d)out.push({t:'Ticari yat katkı payı',d:'39 m üzeri yabancı bayraklı ticari yatlar, Türk karasularında her 30 gün için.',v:num(d.tl),src:y.kaynak})}
+  if(turk&&k.kayit==='gemiSicili'){const g=T.gemi_sicili;
+    if(k.gt<=0)out.push({t:'Gemi sicili harçları',d:'Denize elverişlilik, ölçme ve tasdikname harçları rüsum tonilatosuna göre hesaplanır. Rüsum tonilatosunu girin.',src:g.kaynak});
+    else{const de=g.denize_elverislilik,ol=g.olcme,ta=g.tasdikname;
+      out.push({t:'Denize elverişlilik belgesi harcı',d:`Maktu ${para(num(de.maktu))} + kademeli (${mf.format(k.gt)} GT)`,v:Math.min(num(de.max),num(de.maktu)+kademeli(k.gt,de.dilimler)),harc:1,src:g.kaynak});
+      out.push({t:'Ölçme (tonilato) belgesi harcı',d:`Maktu ${para(num(ol.maktu))} + kademeli (${mf.format(k.gt)} GT)`,v:Math.min(num(ol.max),num(ol.maktu)+kademeli(k.gt,ol.dilimler)),harc:1,src:g.kaynak});
+      out.push({t:'Gemi tasdiknamesi harcı',d:`${para(num(ta.ton_basi))} × ${mf.format(k.gt)} GT (en az ${para(num(ta.min))})`,v:Math.min(num(ta.max),Math.max(num(ta.min),num(ta.ton_basi)*k.gt)),harc:1,src:g.kaynak});
+      if(k.kullanim!=='ozel'){const so=g.sorvey;out.push({t:'Gemi sörvey belgesi harcı',d:`Maktu ${para(num(so.maktu))} + ${para(num(so.ton_basi))} × ${mf.format(k.gt)} GT`,v:Math.min(num(so.max),num(so.maktu)+num(so.ton_basi)*k.gt),harc:1,src:g.kaynak})}}}
+  return out;
+}
+
+function form(){
+  const turk=S.bayrak==='turk',bag=turk&&S.kayit==='baglama';
+  const seg=(id,opts)=>`<div class="seg" data-k="${id}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S[id]===v}">${l}</button>`).join('')}</div>`;
+  const keep=id=>$('#'+id)?.value??'';
+  const vals={boy:keep('boy')||'14',nt:keep('nt')||'12',gt:keep('gt')||'',yil:keep('yil')||'1'};
+  const gtShow=turk&&(S.kullanim!=='ozel'||S.kayit==='gemiSicili');
+  $('#calc').innerHTML=`<div class="calc" role="form" aria-label="Harç hesaplama">
+    <h3>Bayrak</h3>${seg('bayrak',[['turk','Türk bayraklı'],['yabanci','Yabancı bayraklı']])}
+    <h3>Kullanım</h3>${seg('kullanim',[['ozel','Özel'],['gezi','Gezi'],['ticari','Ticari'],['balikci','Balıkçı']])}
+    ${turk?`<h3>Kayıt</h3>${seg('kayit',[['baglama','Bağlama kütüğü'],['sib','Seyir izin belgesi'],['gemiSicili','Gemi sicili']])}`:''}
+    <h3>Ölçüler</h3><div class="nums">
+      <label for="boy">Boy (metre)<input id="boy" inputmode="decimal" value="${esc(vals.boy)}"></label>
+      ${!bag?`<label for="nt">Net ton (NT)<input id="nt" inputmode="decimal" value="${esc(vals.nt)}"></label>`:''}
+      ${gtShow?`<label for="gt">Rüsum tonilato (GT)<input id="gt" inputmode="decimal" value="${esc(vals.gt)}"></label>`:''}
+      ${bag&&S.kullanim==='ozel'?`<label for="yil">Ruhsat süresi (yıl)<input id="yil" type="number" min="1" max="5" value="${esc(vals.yil)}"></label>`:''}
+    </div>
+    ${!turk?`<label class="check"><input type="checkbox" id="cok">Çok sahipli veya kulüp yatı</label>`:''}
+    ${!turk&&S.kullanim==='ticari'?`<label class="check"><input type="checkbox" id="yolcu" checked>Yolcu taşıyor</label>`:''}
+    <div class="res" id="res" aria-live="polite"></div></div>`;
+  sonuc();
+}
+
+function sonuc(){
+  if(!T)return;
+  const it=hesapla();let tl=0,usd=0,eur=0;
+  for(const i of it){if(i.v==null)continue;if(i.b==='USD')usd+=i.v;else if(i.b==='EUR')eur+=i.v;else tl+=i.v}
+  const r=1+num(T.tahmini_artis_yuzde)/100,yeni=T.gecerli_yil+1;
+  const fx=[usd&&para(usd,'USD'),eur&&para(eur,'EUR')].filter(Boolean).join(' + ');
+  $('#res').innerHTML=`<div class="tot"><span class="big">${para(tl)}</span>${fx?`<span class="fx">+ ${fx}</span>`:''}</div>
+  <ul class="items">${it.map(i=>`<li><span class="t">${esc(i.t)}</span><span class="v${i.muaf?' muaf':''}">${i.muaf?'Muaf':i.v==null?'–':esc(para(i.v,i.b))}</span><span class="d">${esc(i.d)}</span>${i.harc&&i.v?`<span class="e">${yeni} tahmini: ${esc(para(i.v*r,i.b))}</span>`:''}</li>`).join('')}</ul>
+  <p class="note">${T.gecerli_yil} tarifesi${fx?'; dolar ve euro tutarlar ödeme günündeki kurla TL\'ye çevrilir':''}. Uygulama TCMB kuruyla TL karşılığını da gösterir.</p>`;
+}
+
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;S[b.parentElement.dataset.k]=b.dataset.v;form()});
+document.addEventListener('input',e=>{if(e.target.closest('.calc'))sonuc()});
+
+function tablolar(){
+  const max=Math.max(...T.baglama.dilimler.map(d=>num(d.tl)));
+  $('#bars').innerHTML=T.baglama.dilimler.map(d=>`<li><span class="k">${num(d.max)>999?esc(mf.format(num(d.min)))+' m +':esc(mf.format(num(d.min)))+'–'+esc(mf.format(Math.floor(num(d.max))))+' m'}</span><span class="bar" style="width:${(8+92*num(d.tl)/max).toFixed(1)}%">${esc(para(num(d.tl)))}</span></li>`).join('');
+  $('#srcB').textContent=`${mf.format(num(T.baglama.muaf_boy_max))} metreye kadar tekneler muaf. Kaynak: ${T.baglama.kaynak}.`;
+  $('#sibT tbody').innerHTML=T.sib.dilimler.map(d=>`<tr><td>${num(d.max)>999?esc(mf.format(num(d.min)))+' m ve üzeri':esc(mf.format(num(d.min)))+'–'+esc(mf.format(Math.floor(num(d.max))))+' m'}</td><td class="n">${esc(para(num(d.turk_tl)))}</td><td class="n">${esc(para(num(d.yabanci_tl)))}</td></tr>`).join('');
+  $('#srcS').textContent=`Belge ücreti ayrıca: Türk ${para(num(T.sib.belge_turk_tl))}, yabancı ${para(num(T.sib.belge_yabanci_eur),'EUR')}. Kaynak: ${T.sib.kaynak}.`;
+  const f=[[para(num(T.saglik.yat_turist_tl)),`Yatlarda gemi sağlık resmi, net ton başına (${mf.format(num(T.saglik.muaf_nt_alti))} NT ve altı muaf)`],[mf.format(num(T.fener.yabanci_yat_muaf_nt_alti))+' NT',"Yabancı bayraklı yatlarda fener ücreti muafiyet sınırı"],[mf.format(num(T.fener.turk_muaf_nt_alti))+' NT','Türk bayraklı gemilerde fener ücreti muafiyet sınırı'],[para(num(T.liman_cikis.dilimler[0].tl)),`Liman çıkış belgesi, ${mf.format(num(T.liman_cikis.dilimler[0].min))}–${mf.format(num(T.liman_cikis.dilimler[0].max))} GT ticari ve balıkçı`]];
+  $('#facts').innerHTML=f.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+  const [y,mo,g]=String(T.guncelleme_tarihi).split('-');
+  $('#tarifeGun').textContent=`${T.gecerli_yil} tarifesi · Son güncelleme: ${g}.${mo}.${y}`;
+  $('#pct').firstChild.textContent='%'+mf.format(num(T.tahmini_artis_yuzde));
+  if(T.sonraki_aciklama)$('#y27t').textContent=T.sonraki_aciklama+' Bu sayfa ve uygulama aynı gün güncellenir.';
+}
+
+async function yukle(){
+  for(const u of [GIST,'tarifeler.json']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){T=await r.json();break}}catch(e){}}
+  if(!T){$('#tarifeGun').textContent='Tarifeler şu an yüklenemedi. Sayfayı yenileyin.';return}
+  tablolar();form();
+}
+form();yukle();
+}
+</script>
+</body>
+</html>

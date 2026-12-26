@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://umittutan.github.io/teknemcebimde/sitemap.xml
